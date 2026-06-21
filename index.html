@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0B0F14">
 <title>My Finance</title>
 
-<!-- ===== PWA MANIFEST (inline) ===== -->
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22My%20Finance%22%2C%22short_name%22%3A%22My%20Finance%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B0F14%22%2C%22theme_color%22%3A%22%230B0F14%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252240%2522%2520fill%253D%2522%2523F97316%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522128%2522%2520font-size%253D%2522110%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%25230B0F14%2522%2520font-family%253D%2522Arial%2522%2520font-weight%253D%2522bold%2522%253EM%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
 <style>
@@ -17,6 +16,7 @@
     --green:#22C55E; --green-bg:rgba(34,197,94,.12);
     --red:#EF4444; --red-bg:rgba(239,68,68,.12);
     --blue:#3B82F6; --blue-bg:rgba(59,130,246,.12);
+    --amber:#F59E0B; --amber-bg:rgba(245,158,11,.14);
     --r:14px; --r-sm:10px;
     --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   }
@@ -27,7 +27,6 @@
   input,select{font-family:inherit;font-size:16px}
   .hidden{display:none!important}
 
-  /* ===== LOGIN ===== */
   #login{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;z-index:100}
   .logo-badge{width:72px;height:72px;border-radius:20px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:var(--bg)}
   #login h1{font-size:26px;font-weight:700;letter-spacing:-.5px}
@@ -35,14 +34,12 @@
   .gbtn{display:flex;align-items:center;gap:12px;background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;padding:13px 22px;border-radius:var(--r);box-shadow:0 2px 10px rgba(0,0,0,.3)}
   .gbtn svg{width:20px;height:20px}
 
-  /* ===== HEADER ===== */
   header{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 6px}
   header .h-left{display:flex;align-items:center;gap:10px}
   .logo-sm{width:34px;height:34px;border-radius:9px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);font-size:19px}
   header h2{font-size:18px;font-weight:700;letter-spacing:-.3px}
   .avatar{width:34px;height:34px;border-radius:50%;background:var(--surface2);background-size:cover;background-position:center;cursor:pointer;border:1px solid var(--line)}
 
-  /* ===== SCREENS ===== */
   main{padding:8px 16px 16px}
   .screen{display:none;animation:fade .25s ease}
   .screen.active{display:block}
@@ -50,84 +47,88 @@
   .screen-title{font-size:22px;font-weight:700;letter-spacing:-.4px;margin:6px 0 14px}
   .screen-sub{color:var(--txt2);font-size:13px;margin:-10px 0 16px}
 
-  /* ===== CARDS ===== */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
   .card-h{font-size:13px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
 
-  /* metric grid */
   .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
   .metric{background:var(--surface2);border-radius:var(--r-sm);padding:13px 14px}
   .metric .lbl{font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
   .metric .val{font-size:20px;font-weight:700;letter-spacing:-.4px}
-  .green{color:var(--green)} .red{color:var(--red)} .blue{color:var(--blue)} .gold{color:var(--gold)} .orange{color:var(--orange)}
+  .green{color:var(--green)} .red{color:var(--red)} .blue{color:var(--blue)} .gold{color:var(--gold)} .orange{color:var(--orange)} .amber{color:var(--amber)}
 
-  /* progress bar */
   .pbar{height:10px;background:var(--surface2);border-radius:6px;overflow:hidden;margin:10px 0 6px}
   .pbar > div{height:100%;border-radius:6px;transition:width .5s ease}
   .pbar-info{display:flex;justify-content:space-between;font-size:12px;color:var(--txt2)}
 
-  /* phase meter */
   .phase-card{background:linear-gradient(135deg,var(--surface) 60%,#1a2330);border:1px solid var(--line)}
   .phase-steps{display:flex;gap:6px;margin-top:6px}
   .phase-step{flex:1;text-align:center;padding:9px 4px;border-radius:var(--r-sm);font-size:11.5px;font-weight:600;background:var(--surface2);color:var(--txt3)}
   .phase-step.done{background:var(--green-bg);color:var(--green)}
   .phase-step.current{background:var(--orange);color:var(--bg)}
 
-  /* list rows */
   .row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:none}
   .row .r-info{min-width:0;flex:1}
-  .row .r-name{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .r-name{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
   .row .r-sub{font-size:12px;color:var(--txt2);margin-top:1px}
-  .row .r-val{font-size:15px;font-weight:700;margin-left:10px;white-space:nowrap}
-  .row .r-del{margin-left:8px;color:var(--txt3);font-size:18px;padding:4px;line-height:1}
+  .row .r-val{font-size:15px;font-weight:700;margin-left:10px;white-space:nowrap;text-align:right}
+  .row .r-del{margin-left:6px;color:var(--txt3);font-size:18px;padding:4px;line-height:1}
   .row .r-del:active{color:var(--red)}
   .empty{text-align:center;color:var(--txt3);padding:28px 12px;font-size:13.5px}
 
-  /* buttons */
+  .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+  .tag-fix{background:var(--blue-bg);color:var(--blue)}
+  .tag-parc{background:var(--surface2);color:var(--txt2)}
+
+  .markbtn{font-size:11px;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:var(--surface2);color:var(--txt2);margin-left:8px;flex-shrink:0;white-space:nowrap}
+  .markbtn.done{background:var(--green-bg);color:var(--green);border-color:transparent}
+
   .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:var(--r-sm);font-size:14.5px;font-weight:600;background:var(--surface2);border:1px solid var(--line);color:var(--txt)}
   .btn:active{transform:scale(.985)}
   .btn-orange{background:var(--orange);color:var(--bg);border-color:var(--orange)}
   .btn-ghost{background:transparent}
 
-  /* chips */
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
   .chip{font-size:12px;padding:6px 11px;background:var(--surface2);border-radius:20px;color:var(--txt2)}
-  .chip.on{background:var(--orange);color:var(--bg);font-weight:600}
 
-  /* locked */
   .locked{text-align:center;padding:30px 16px}
   .locked .ic{font-size:34px;color:var(--txt3)}
   .locked h3{margin:12px 0 6px;font-size:16px}
   .locked p{color:var(--txt2);font-size:13px;max-width:330px;margin:0 auto}
 
-  /* bars chart */
   .barchart{display:flex;align-items:flex-end;gap:9px;height:130px;padding:4px 2px 0}
   .barchart .bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
   .barchart .bbar{width:100%;background:var(--orange);border-radius:5px 5px 0 0;min-height:3px}
   .barchart .blbl{font-size:11px;color:var(--txt2)}
 
-  /* ===== BOTTOM NAV ===== */
-  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(11,15,20,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
-  .nav-i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px;border-radius:9px;color:var(--txt3);min-width:44px}
-  .nav-i .ni-ic{font-size:21px;line-height:1}
-  .nav-i .ni-lb{font-size:9.5px;font-weight:600}
+  .seg{display:flex;background:var(--surface2);border-radius:var(--r-sm);padding:3px;margin-bottom:14px}
+  .seg button{flex:1;padding:9px;border-radius:8px;font-size:13px;font-weight:600;color:var(--txt2)}
+  .seg button.on{background:var(--orange);color:var(--bg)}
+
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(11,15,20,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:50;overflow-x:auto}
+  .nav-i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border-radius:9px;color:var(--txt3);min-width:40px}
+  .nav-i .ni-ic{font-size:20px;line-height:1}
+  .nav-i .ni-lb{font-size:9px;font-weight:600}
   .nav-i.on{color:var(--orange)}
   .nav-i.locked{opacity:.4}
 
-  /* ===== MODAL ===== */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:200;animation:fade .2s}
-  .modal{background:var(--surface);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:slideup .28s cubic-bezier(.2,.8,.2,1)}
+  .modal{background:var(--surface);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:slideup .28s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow-y:auto}
   @keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
   .modal h3{font-size:18px;font-weight:700;margin-bottom:16px}
   .field{margin-bottom:13px}
   .field label{display:block;font-size:12.5px;color:var(--txt2);font-weight:600;margin-bottom:6px}
   .field input,.field select{width:100%;padding:12px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--txt)}
   .field input:focus,.field select:focus{outline:none;border-color:var(--orange)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface2);border-radius:var(--r-sm);margin-bottom:13px}
+  .toggle-row span{font-size:13.5px;font-weight:600}
+  .sw{width:46px;height:27px;border-radius:20px;background:var(--line);position:relative;transition:.2s;flex-shrink:0}
+  .sw.on{background:var(--orange)}
+  .sw::after{content:'';position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+  .sw.on::after{left:22px}
   .modal-actions{display:flex;gap:10px;margin-top:18px}
   .modal-actions .btn{flex:1}
 
-  /* toast */
   #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--line);color:var(--txt);padding:11px 18px;border-radius:24px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:300;pointer-events:none}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -138,7 +139,6 @@
 </head>
 <body>
 
-<!-- ================= LOGIN ================= -->
 <div id="login">
   <div class="logo-badge">M</div>
   <div style="text-align:center">
@@ -152,10 +152,8 @@
   <p style="font-size:11px;color:var(--txt3)">Seus dados ficam salvos na sua conta e sincronizam entre PC e celular.</p>
 </div>
 
-<!-- ================= LOADING ================= -->
 <div class="loading hidden" id="loadingScreen"><div class="spinner"></div></div>
 
-<!-- ================= APP ================= -->
 <div id="app" class="hidden">
 
   <header>
@@ -168,7 +166,6 @@
 
   <main>
 
-    <!-- ===== DASHBOARD ===== -->
     <section class="screen active" id="s-dash">
       <h1 class="screen-title">Hoje</h1>
       <p class="screen-sub" id="dashMonth"></p>
@@ -190,8 +187,10 @@
           <div class="metric"><div class="lbl">Saiu</div><div class="val red" id="dSaiu">R$ 0</div></div>
           <div class="metric"><div class="lbl">Sobrou</div><div class="val" id="dSobrou">R$ 0</div></div>
         </div>
-        <div class="metric" style="margin-top:10px">
-          <div class="lbl">Taxa de poupança</div><div class="val gold" id="dTaxa">0%</div>
+        <div class="mgrid" style="margin-top:10px">
+          <div class="metric"><div class="lbl">A receber</div><div class="val amber" id="dReceber">R$ 0</div></div>
+          <div class="metric"><div class="lbl">A pagar</div><div class="val amber" id="dPagar">R$ 0</div></div>
+          <div class="metric"><div class="lbl">Poupança</div><div class="val gold" id="dTaxa">0%</div></div>
         </div>
       </div>
 
@@ -205,27 +204,38 @@
       </div>
     </section>
 
-    <!-- ===== RECEITAS ===== -->
     <section class="screen" id="s-rec">
       <h1 class="screen-title">Receitas</h1>
       <div class="card">
-        <div class="card-h"><span>Entradas deste mês</span><span style="margin-left:auto" class="green" id="recTotal">R$ 0</span></div>
+        <div class="card-h"><span>Entradas de</span><span id="recMesLbl" style="text-transform:none;letter-spacing:0"></span><span style="margin-left:auto" class="green" id="recTotal">R$ 0</span></div>
         <div id="recList"></div>
       </div>
       <button class="btn btn-orange" onclick="openModal('rec')">+ Nova receita</button>
     </section>
 
-    <!-- ===== DESPESAS ===== -->
     <section class="screen" id="s-desp">
       <h1 class="screen-title">Despesas</h1>
       <div class="card">
-        <div class="card-h"><span>Saídas deste mês</span><span style="margin-left:auto" class="red" id="despTotal">R$ 0</span></div>
+        <div class="card-h"><span>Saídas do mês</span><span style="margin-left:auto" class="red" id="despTotal">R$ 0</span></div>
         <div id="despList"></div>
       </div>
       <button class="btn btn-orange" onclick="openModal('desp')">+ Nova despesa</button>
     </section>
 
-    <!-- ===== DÍVIDA ===== -->
+    <section class="screen" id="s-fix">
+      <h1 class="screen-title">Fixos</h1>
+      <p class="screen-sub">Mensalidades, despesas fixas e parcelas que se repetem todo mês.</p>
+      <div class="seg">
+        <button id="segRec" class="on" onclick="setFixTab('rec')">Recebimentos</button>
+        <button id="segDesp" onclick="setFixTab('desp')">Pagamentos</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><span id="fixHdr">Recebimentos fixos</span><span style="margin-left:auto" id="fixTotal">R$ 0</span></div>
+        <div id="fixList"></div>
+      </div>
+      <button class="btn btn-orange" id="fixAddBtn" onclick="openRecorrente()">+ Novo recebimento fixo</button>
+    </section>
+
     <section class="screen" id="s-div">
       <h1 class="screen-title">Dívida</h1>
       <p class="screen-sub">Quitação do cartão — Fase 0. Some quando o saldo chega a zero.</p>
@@ -248,7 +258,6 @@
       <button class="btn" onclick="openModal('pgto')">+ Registrar pagamento</button>
     </section>
 
-    <!-- ===== RESERVA ===== -->
     <section class="screen" id="s-res">
       <h1 class="screen-title">Reserva</h1>
       <p class="screen-sub">Meta escalonada: 3 → 6 → 12 meses de custo de vida.</p>
@@ -272,7 +281,6 @@
       </div>
     </section>
 
-    <!-- ===== INVESTIMENTOS ===== -->
     <section class="screen" id="s-inv">
       <h1 class="screen-title">Investimentos</h1>
       <div id="invLocked" class="card">
@@ -294,7 +302,6 @@
       </div>
     </section>
 
-    <!-- ===== PLANEJAMENTO ===== -->
     <section class="screen" id="s-plan">
       <h1 class="screen-title">Planejamento</h1>
       <p class="screen-sub">A divisão do dinheiro se adapta automaticamente à sua fase.</p>
@@ -305,13 +312,12 @@
       </div>
     </section>
 
-    <!-- ===== RELATÓRIOS ===== -->
     <section class="screen" id="s-rel">
       <h1 class="screen-title">Relatórios</h1>
       <div class="card">
         <div class="card-h">📈 Evolução do patrimônio</div>
         <div class="barchart" id="relChart"></div>
-        <p style="font-size:12px;color:var(--txt2);margin-top:12px">Patrimônio = reserva + investido. Atualiza conforme você registra.</p>
+        <p style="font-size:12px;color:var(--txt2);margin-top:12px">Patrimônio = reserva + investido.</p>
       </div>
       <div class="card">
         <div class="card-h">🗂️ Despesas por categoria (mês)</div>
@@ -321,30 +327,21 @@
 
   </main>
 
-  <!-- ===== BOTTOM NAV ===== -->
   <nav id="nav"></nav>
 
 </div>
 
-<!-- ===== MODAL ===== -->
 <div id="modalRoot"></div>
 <div id="toast"></div>
 
-<!-- ====================================================== -->
-<!-- ===============  FIREBASE + APP LOGIC  =============== -->
-<!-- ====================================================== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, addDoc, deleteDoc,
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc,
   onSnapshot, query, enableIndexedDbPersistence }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-/* =========================================================
-   1) COLE AQUI A SUA CONFIGURAÇÃO DO FIREBASE
-   (Console Firebase → ⚙️ Configurações do projeto → Seus apps → Web)
-   ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyB71DCfxw5cRW_w7Fpnhq199LM_acMdxDE",
   authDomain: "my-finance-3c95a.firebaseapp.com",
@@ -353,25 +350,24 @@ const firebaseConfig = {
   messagingSenderId: "412008332765",
   appId: "1:412008332765:web:d73e98408c8236c5650a34"
 };
-/* ========================================================= */
 
 const fbApp = initializeApp(firebaseConfig);
 const auth = getAuth(fbApp);
 const db = getFirestore(fbApp);
 const provider = new GoogleAuthProvider();
-enableIndexedDbPersistence(db).catch(()=>{}); // offline
+enableIndexedDbPersistence(db).catch(()=>{});
 
-let uid=null, unsub=[], cfg={}, receitas=[], despesas=[], invest=[];
+let uid=null, unsub=[], cfg={};
+let receitas=[], despesas=[], invest=[], recorrentes=[], pagos=[];
 
-/* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const fmt = n => 'R$ ' + Math.round(n||0).toLocaleString('pt-BR');
 const mesAtual = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
 const nomeMes = () => new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+const nomeMesCurto = () => new Date().toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
 const isMes = dt => (dt||'').slice(0,7)===mesAtual();
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
 
-/* ---------- AUTH ---------- */
 $('googleBtn').onclick = async () => {
   try{ await signInWithPopup(auth, provider); }
   catch(e){ alert('Erro no login: '+e.message); }
@@ -392,104 +388,198 @@ onAuthStateChanged(auth, user => {
   }
 });
 
-/* ---------- DATA (Firestore listeners) ---------- */
 function loadData(){
-  // config doc
   unsub.push(onSnapshot(doc(db,'users',uid), snap=>{
     cfg = snap.exists()? snap.data() : {};
-    if(!snap.exists()) setDoc(doc(db,'users',uid), {custoVida:0,reservaAtual:0,divIni:0,divAbat:0,faseManual:null},{merge:true});
+    if(!snap.exists()) setDoc(doc(db,'users',uid), {custoVida:0,reservaAtual:0,divIni:0,divAbat:0},{merge:true});
     renderAll();
   }));
-  // collections
-  const col = name => onSnapshot(query(collection(db,'users',uid,name)), snap=>{
-    const arr = snap.docs.map(d=>({id:d.id,...d.data()}));
-    if(name==='receitas') receitas=arr;
-    if(name==='despesas') despesas=arr;
-    if(name==='investimentos') invest=arr;
+  const col = (name,setter) => onSnapshot(query(collection(db,'users',uid,name)), snap=>{
+    setter(snap.docs.map(d=>({id:d.id,...d.data()})));
     renderAll();
     $('loadingScreen').classList.add('hidden');
     $('app').classList.remove('hidden');
   });
-  unsub.push(col('receitas'), col('despesas'), col('investimentos'));
+  unsub.push(
+    col('receitas', a=>receitas=a),
+    col('despesas', a=>despesas=a),
+    col('investimentos', a=>invest=a),
+    col('recorrentes', a=>recorrentes=a),
+    col('pagos', a=>pagos=a)
+  );
 }
 
-/* ---------- PHASE LOGIC ---------- */
+function parcelaInfo(r){
+  if(!r.parcelado) return {visivel:true};
+  const ini = r.inicioMes || mesAtual();
+  const [ay,am]=ini.split('-').map(Number);
+  const [by,bm]=mesAtual().split('-').map(Number);
+  const diff = (by-ay)*12 + (bm-am);
+  const atual = diff+1;
+  if(diff<0 || atual>r.parcelasTotal) return {visivel:false};
+  return {visivel:true, atual, total:r.parcelasTotal};
+}
+
+function lancamentosMes(tipo){
+  const base = (tipo==='rec'?receitas:despesas).filter(x=>isMes(x.data))
+    .map(x=>({...x, _fonte:'avulso', _tipo:tipo}));
+  const rec = recorrentes.filter(r=>r.tipo===tipo && r.ativo!==false).map(r=>{
+    const p = parcelaInfo(r);
+    if(!p.visivel) return null;
+    const pago = pagos.some(pg=>pg.recId===r.id && pg.mes===mesAtual());
+    const dia = r.diaVenc? String(r.diaVenc).padStart(2,'0') : '01';
+    return {
+      id:'rec_'+r.id, _fonte:'recorrente', _tipo:tipo, recId:r.id,
+      nome:r.nome, valor:r.valor, categoria:r.categoria, forma:r.forma||'',
+      data: mesAtual()+'-'+dia,
+      _pago:pago, _parc: p.total? `${p.atual}/${p.total}` : null
+    };
+  }).filter(Boolean);
+  return [...rec, ...base];
+}
+
 function getFase(){
-  const faltaDivida = (cfg.divIni||0) - (cfg.divAbat||0);
-  const metaRes6 = (cfg.custoVida||0)*6;
-  if(faltaDivida > 0) return 0;              // ainda tem dívida
-  if((cfg.reservaAtual||0) < metaRes6) return 1; // reserva incompleta (alvo 6m)
-  return 2;                                   // investir
+  const falta=(cfg.divIni||0)-(cfg.divAbat||0);
+  const meta6=(cfg.custoVida||0)*6;
+  if(falta>0) return 0;
+  if((cfg.reservaAtual||0)<meta6) return 1;
+  return 2;
 }
 
-/* ====================================================
-   RENDER
-   ==================================================== */
 function renderAll(){
   if(!uid) return;
-  renderDash(); renderRec(); renderDesp(); renderDivida();
-  renderReserva(); renderInvest(); renderPlan(); renderRel(); renderNav();
+  renderDash(); renderRec(); renderDesp(); renderFix();
+  renderDivida(); renderReserva(); renderInvest(); renderPlan(); renderRel(); renderNav();
 }
 
-function sums(){
-  const ent = receitas.filter(r=>isMes(r.data)).reduce((s,r)=>s+(+r.valor||0),0);
-  const sai = despesas.filter(d=>isMes(d.data)).reduce((s,d)=>s+(+d.valor||0),0);
-  return {ent,sai,sobra:ent-sai};
+function totais(){
+  const recs=lancamentosMes('rec'), desps=lancamentosMes('desp');
+  const ent = recs.reduce((s,x)=> s + ((x._fonte==='avulso'||x._pago)? (+x.valor||0):0),0);
+  const sai = desps.reduce((s,x)=> s + ((x._fonte==='avulso'||x._pago)? (+x.valor||0):0),0);
+  const receber = recs.reduce((s,x)=> s + ((x._fonte==='recorrente'&&!x._pago)? (+x.valor||0):0),0);
+  const pagar   = desps.reduce((s,x)=> s + ((x._fonte==='recorrente'&&!x._pago)? (+x.valor||0):0),0);
+  return {ent,sai,sobra:ent-sai,receber,pagar,recs,desps};
 }
 
 function renderDash(){
   $('dashMonth').textContent = nomeMes();
-  const {ent,sai,sobra}=sums();
-  $('dEntrou').textContent=fmt(ent);
-  $('dSaiu').textContent=fmt(sai);
-  $('dSobrou').textContent=fmt(sobra);
-  $('dTaxa').textContent = ent>0? Math.round(sobra/ent*100)+'%' : '0%';
-  const investido = invest.reduce((s,i)=>s+(+i.valor||0),0);
+  const t=totais();
+  $('dEntrou').textContent=fmt(t.ent);
+  $('dSaiu').textContent=fmt(t.sai);
+  $('dSobrou').textContent=fmt(t.sobra);
+  $('dReceber').textContent=fmt(t.receber);
+  $('dPagar').textContent=fmt(t.pagar);
+  $('dTaxa').textContent = t.ent>0? Math.round(t.sobra/t.ent*100)+'%' : '0%';
+  const investido=invest.reduce((s,i)=>s+(+i.valor||0),0);
   $('dReserva').textContent=fmt(cfg.reservaAtual||0);
   $('dInvestido').textContent=fmt(investido);
   $('dPatrim').textContent=fmt((cfg.reservaAtual||0)+investido);
 
   const fase=getFase();
-  ['ps0','ps1','ps2'].forEach((id,i)=>{
-    const el=$(id); el.className='phase-step'+(i<fase?' done':i===fase?' current':'');
-  });
+  ['ps0','ps1','ps2'].forEach((id,i)=>{ $(id).className='phase-step'+(i<fase?' done':i===fase?' current':''); });
   const faltaDiv=(cfg.divIni||0)-(cfg.divAbat||0);
   const metaRes=(cfg.custoVida||0)*6;
   if(fase===0){
     $('phaseIcon').textContent='💳'; $('phaseName').textContent='Fase 0 — quitando dívida';
-    const pct = cfg.divIni? Math.round((cfg.divAbat||0)/cfg.divIni*100):0;
-    $('phaseBody').innerHTML = `<div class="pbar"><div style="background:var(--red);width:${Math.min(pct,100)}%"></div></div>
+    const pct=cfg.divIni?Math.round((cfg.divAbat||0)/cfg.divIni*100):0;
+    $('phaseBody').innerHTML=`<div class="pbar"><div style="background:var(--red);width:${Math.min(pct,100)}%"></div></div>
       <div class="pbar-info"><span>${pct}% quitado</span><span>faltam ${fmt(faltaDiv)}</span></div>
       <p style="font-size:13px;color:var(--txt2);margin-top:8px">Sugestão: toda a sobra do mês vai para o cartão.</p>`;
   } else if(fase===1){
     $('phaseIcon').textContent='🛡️'; $('phaseName').textContent='Fase 1 — montando reserva';
-    const pct = metaRes? Math.round((cfg.reservaAtual||0)/metaRes*100):0;
-    $('phaseBody').innerHTML = `<div class="pbar"><div style="background:var(--blue);width:${Math.min(pct,100)}%"></div></div>
+    const pct=metaRes?Math.round((cfg.reservaAtual||0)/metaRes*100):0;
+    $('phaseBody').innerHTML=`<div class="pbar"><div style="background:var(--blue);width:${Math.min(pct,100)}%"></div></div>
       <div class="pbar-info"><span>${pct}% da meta de 6 meses</span><span>faltam ${fmt(Math.max(metaRes-(cfg.reservaAtual||0),0))}</span></div>
       <p style="font-size:13px;color:var(--txt2);margin-top:8px">Dívida zerada! Agora a sobra abastece a reserva.</p>`;
   } else {
     $('phaseIcon').textContent='📈'; $('phaseName').textContent='Fase 2 — hora de investir';
-    $('phaseBody').innerHTML = `<p style="font-size:13.5px;color:var(--txt2)">Reserva completa. A sobra agora se divide: 30% investimentos, parte para lazer, e o resto segue o seu plano.</p>`;
+    $('phaseBody').innerHTML=`<p style="font-size:13.5px;color:var(--txt2)">Reserva completa. A sobra agora se divide: 30% investimentos, parte para lazer, e o resto segue o seu plano.</p>`;
   }
 }
 
-function rowHTML(item,coll,valColor,name,sub){
-  return `<div class="row"><div class="r-info"><div class="r-name">${name}</div><div class="r-sub">${sub}</div></div>
-    <div class="r-val ${valColor}">${fmt(item.valor)}</div>
-    <button class="r-del" onclick="window.delItem('${coll}','${item.id}')">✕</button></div>`;
+function lancRow(x){
+  const tags=[];
+  if(x._fonte==='recorrente') tags.push('<span class="tag tag-fix">fixo</span>');
+  if(x._parc) tags.push(`<span class="tag tag-parc">${x._parc}</span>`);
+  const sub=[x.categoria||'', x.forma||'', (x.data||'').slice(8)+'/'+(x.data||'').slice(5,7)].filter(Boolean).join(' · ');
+  const valColor = x._tipo==='rec'?'green':'red';
+  let right='';
+  if(x._fonte==='recorrente'){
+    const cls = x._pago?'markbtn done':'markbtn';
+    const lbl = x._pago? (x._tipo==='rec'?'✓ recebido':'✓ pago') : (x._tipo==='rec'?'receber':'pagar');
+    right=`<button class="${cls}" onclick="window.togglePago('${x.recId}',${x._pago})">${lbl}</button>`;
+  } else {
+    right=`<button class="r-del" onclick="window.delItem('${x._tipo==='rec'?'receitas':'despesas'}','${x.id}')">✕</button>`;
+  }
+  return `<div class="row"><div class="r-info"><div class="r-name">${x.nome||'—'} ${tags.join(' ')}</div><div class="r-sub">${sub}</div></div>
+    <div class="r-val ${valColor}">${fmt(x.valor)}</div>${right}</div>`;
 }
 
 function renderRec(){
-  const list=receitas.filter(r=>isMes(r.data)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
-  $('recTotal').textContent=fmt(list.reduce((s,r)=>s+(+r.valor||0),0));
-  $('recList').innerHTML = list.length? list.map(r=>rowHTML(r,'receitas','green',r.nome||'Receita',(r.categoria||'')+' · '+(r.data||''))).join('')
-    : '<div class="empty">Nenhuma receita neste mês.<br>Toque em "Nova receita" para começar.</div>';
+  $('recMesLbl').textContent=' '+nomeMes();
+  const t=totais();
+  const list=t.recs.sort((a,b)=>(a._pago?1:0)-(b._pago?1:0) || (a.data||'').localeCompare(b.data||''));
+  const prev=list.reduce((s,x)=>s+(+x.valor||0),0);
+  $('recTotal').textContent=fmt(prev);
+  $('recList').innerHTML=list.length? list.map(lancRow).join('')
+    : '<div class="empty">Nenhuma receita neste mês.<br>Toque em "Nova receita" ou cadastre um recebimento fixo em "Fixos".</div>';
 }
 function renderDesp(){
-  const list=despesas.filter(d=>isMes(d.data)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
-  $('despTotal').textContent=fmt(list.reduce((s,d)=>s+(+d.valor||0),0));
-  $('despList').innerHTML = list.length? list.map(d=>rowHTML(d,'despesas','red',d.nome||'Despesa',(d.categoria||'')+' · '+(d.forma||'')+' · '+(d.data||''))).join('')
+  const t=totais();
+  const list=t.desps.sort((a,b)=>(a._pago?1:0)-(b._pago?1:0) || (a.data||'').localeCompare(b.data||''));
+  const prev=list.reduce((s,x)=>s+(+x.valor||0),0);
+  $('despTotal').textContent=fmt(prev);
+  $('despList').innerHTML=list.length? list.map(lancRow).join('')
     : '<div class="empty">Nenhuma despesa neste mês.</div>';
+}
+
+let fixTab='rec';
+window.setFixTab=(t)=>{ fixTab=t;
+  $('segRec').classList.toggle('on',t==='rec');
+  $('segDesp').classList.toggle('on',t==='desp');
+  $('fixHdr').textContent = t==='rec'?'Recebimentos fixos':'Pagamentos fixos';
+  $('fixAddBtn').textContent = t==='rec'?'+ Novo recebimento fixo':'+ Novo pagamento fixo';
+  renderFix();
+};
+function renderFix(){
+  const list=recorrentes.filter(r=>r.tipo===fixTab);
+  const total=list.filter(r=>r.ativo!==false).reduce((s,r)=>{const p=parcelaInfo(r);return s+(p.visivel?(+r.valor||0):0)},0);
+  $('fixTotal').textContent=fmt(total);
+  $('fixList').innerHTML=list.length? list.map(r=>{
+    const p=parcelaInfo(r);
+    const off=r.ativo===false;
+    const tags=[];
+    if(r.parcelado) tags.push(`<span class="tag tag-parc">${r.parcelasTotal}x</span>`);
+    if(off) tags.push('<span class="tag tag-parc">inativo</span>');
+    const sub=[r.categoria||'', r.diaVenc?('vence dia '+r.diaVenc):'', r.parcelado&&p.total?('parcela '+p.atual+'/'+p.total):''].filter(Boolean).join(' · ');
+    return `<div class="row" style="${off?'opacity:.5':''}">
+      <div class="r-info"><div class="r-name">${r.nome} ${tags.join(' ')}</div><div class="r-sub">${sub||'todo mês'}</div></div>
+      <div class="r-val ${r.tipo==='rec'?'green':'red'}">${fmt(r.valor)}</div>
+      <button class="markbtn" onclick="window.toggleAtivo('${r.id}',${off})">${off?'ativar':'pausar'}</button>
+      <button class="r-del" onclick="window.delRecorrente('${r.id}')">✕</button></div>`;
+  }).join('') : `<div class="empty">Nenhum ${fixTab==='rec'?'recebimento':'pagamento'} fixo ainda.<br>Cadastre as mensalidades dos alunos aqui.</div>`;
+}
+
+function renderDivida(){
+  const ini=cfg.divIni||0,abat=cfg.divAbat||0,falta=Math.max(ini-abat,0);
+  $('divIni').textContent=fmt(ini);$('divAbat').textContent=fmt(abat);$('divFalta').textContent=fmt(falta);
+  const pct=ini?Math.round(abat/ini*100):0;
+  $('divBar').style.width=Math.min(pct,100)+'%';$('divPct').textContent=pct+'% quitado';
+  const sobra=totais().sobra;
+  if(falta>0&&sobra>0){const m=Math.ceil(falta/sobra);$('divProj').textContent='~'+m+' '+(m===1?'mês':'meses')+' no ritmo atual';}
+  else $('divProj').textContent= falta===0?'✅ quitada':'';
+  if($('cfgDivIni'))$('cfgDivIni').value=ini||'';
+  if($('cfgDivAbat'))$('cfgDivAbat').value=abat||'';
+}
+function renderReserva(){
+  const custo=cfg.custoVida||0,atual=cfg.reservaAtual||0,meta6=custo*6;
+  const pct=meta6?Math.round(atual/meta6*100):0;
+  $('resBar').style.width=Math.min(pct,100)+'%';
+  $('resAtualLbl').innerHTML=`<b style="color:var(--txt)">${fmt(atual)}</b> guardados`;
+  $('resPct').textContent=pct+'% de '+fmt(meta6);
+  [['rs3',custo*3],['rs6',custo*6],['rs12',custo*12]].forEach(([id,v])=>{$(id).className='phase-step'+(atual>=v&&v>0?' done':'')});
+  if($('cfgCusto'))$('cfgCusto').value=custo||'';
+  if($('cfgResAtual'))$('cfgResAtual').value=atual||'';
 }
 function renderInvest(){
   const fase=getFase();
@@ -497,190 +587,162 @@ function renderInvest(){
   $('invUnlocked').classList.toggle('hidden',fase!==2);
   if(fase===2){
     $('invTotal').textContent=fmt(invest.reduce((s,i)=>s+(+i.valor||0),0));
-    $('invList').innerHTML = invest.length? invest.map(i=>rowHTML(i,'investimentos','green',i.tipo||'Investimento',(i.rent||'')+(i.data?' · '+i.data:''))).join('')
+    $('invList').innerHTML=invest.length? invest.map(i=>`<div class="row"><div class="r-info"><div class="r-name">${i.tipo||'Investimento'}</div><div class="r-sub">${(i.rent||'')+(i.data?' · '+i.data:'')}</div></div><div class="r-val green">${fmt(i.valor)}</div><button class="r-del" onclick="window.delItem('investimentos','${i.id}')">✕</button></div>`).join('')
       : '<div class="empty">Nenhum investimento registrado ainda.</div>';
   }
 }
-
-function renderDivida(){
-  const ini=cfg.divIni||0, abat=cfg.divAbat||0, falta=Math.max(ini-abat,0);
-  $('divIni').textContent=fmt(ini); $('divAbat').textContent=fmt(abat); $('divFalta').textContent=fmt(falta);
-  const pct = ini? Math.round(abat/ini*100):0;
-  $('divBar').style.width=Math.min(pct,100)+'%';
-  $('divPct').textContent=pct+'% quitado';
-  // projeção pela sobra média do mês atual
-  const sobra=sums().sobra;
-  if(falta>0 && sobra>0){
-    const meses=Math.ceil(falta/sobra);
-    $('divProj').textContent='~'+meses+' '+(meses===1?'mês':'meses')+' no ritmo atual';
-  } else $('divProj').textContent= falta===0? '✅ quitada':'';
-  if($('cfgDivIni')) $('cfgDivIni').value = ini||'';
-  if($('cfgDivAbat')) $('cfgDivAbat').value = abat||'';
-}
-
-function renderReserva(){
-  const custo=cfg.custoVida||0, atual=cfg.reservaAtual||0, meta6=custo*6;
-  const pct = meta6? Math.round(atual/meta6*100):0;
-  $('resBar').style.width=Math.min(pct,100)+'%';
-  $('resAtualLbl').innerHTML=`<b style="color:var(--txt)">${fmt(atual)}</b> guardados`;
-  $('resPct').textContent=pct+'% de '+fmt(meta6);
-  // marcos
-  const marcos=[['rs3',custo*3],['rs6',custo*6],['rs12',custo*12]];
-  marcos.forEach(([id,v])=>{ $(id).className='phase-step'+(atual>=v&&v>0?' done':''); });
-  if($('cfgCusto')) $('cfgCusto').value=custo||'';
-  if($('cfgResAtual')) $('cfgResAtual').value=atual||'';
-}
-
 function renderPlan(){
   const fase=getFase();
-  const renda = +($('planRenda')?.value)||0;
+  const renda=+($('planRenda')?.value)||0;
+  const line=(l,v,c,n)=>`<div class="row"><div class="r-info"><div class="r-name">${l}</div><div class="r-sub">${n||''}</div></div><div class="r-val ${c||''}">${fmt(v)}</div></div>`;
+  if(renda<=0){$('planResult').innerHTML='<div class="empty">Digite a renda do mês acima para ver a divisão sugerida da sua fase.</div>';return;}
   let html='';
-  const line=(lbl,val,color,note)=>`<div class="row"><div class="r-info"><div class="r-name">${lbl}</div><div class="r-sub">${note||''}</div></div><div class="r-val ${color||''}">${fmt(val)}</div></div>`;
-  if(renda<=0){ $('planResult').innerHTML='<div class="empty">Digite a renda do mês acima para ver a divisão sugerida da sua fase.</div>'; return; }
+  const imposto=80,custo=cfg.custoVida||0;
   if(fase===0){
-    const imposto=80, custo=cfg.custoVida||0, sobra=Math.max(renda-imposto-custo,0);
-    html = line('Imposto (DAS MEI)',imposto,'','valor fixo aproximado')
-         + line('Custo de vida',custo,'','o necessário do mês')
-         + line('→ Cartão',sobra,'red','toda a sobra ataca a dívida');
+    const sobra=Math.max(renda-imposto-custo,0);
+    html=line('Imposto (DAS MEI)',imposto,'','valor fixo aproximado')+line('Custo de vida',custo,'','o necessário')+line('→ Cartão',sobra,'red','toda a sobra ataca a dívida');
     html+='<p style="font-size:12px;color:var(--txt2);margin-top:10px">Na Fase 2 esta tela troca para reserva/investimentos/lazer.</p>';
   } else if(fase===1){
-    const imposto=80, custo=cfg.custoVida||0, sobra=Math.max(renda-imposto-custo,0);
-    const lazer=renda*0.05;
-    html = line('Imposto (DAS MEI)',imposto,'')
-         + line('Custo de vida',custo,'')
-         + line('Lazer (5%)',lazer,'gold','sem culpa')
-         + line('→ Reserva',Math.max(sobra-lazer,0),'blue','abastece a emergência');
+    const sobra=Math.max(renda-imposto-custo,0),lazer=renda*0.05;
+    html=line('Imposto (DAS MEI)',imposto,'')+line('Custo de vida',custo,'')+line('Lazer (5%)',lazer,'gold','sem culpa')+line('→ Reserva',Math.max(sobra-lazer,0),'blue','abastece a emergência');
   } else {
-    const imposto=80;
-    html = line('Imposto (DAS MEI)',imposto,'')
-         + line('Investimentos (30%)',renda*0.30,'green','70% renda fixa / 30% variável')
-         + line('Lazer (5%)',renda*0.05,'gold','sem culpa')
-         + line('Custo de vida (resto)',Math.max(renda-imposto-renda*0.35,0),'','moradia, mercado, etc');
+    html=line('Imposto (DAS MEI)',imposto,'')+line('Investimentos (30%)',renda*0.30,'green','70% renda fixa / 30% variável')+line('Lazer (5%)',renda*0.05,'gold','sem culpa')+line('Custo de vida (resto)',Math.max(renda-imposto-renda*0.35,0),'','moradia, mercado, etc');
   }
   $('planResult').innerHTML=html;
 }
-
 function renderRel(){
-  // mini histórico de patrimônio (últimos meses guardados em cfg.hist) + atual
   const investido=invest.reduce((s,i)=>s+(+i.valor||0),0);
   const atual=(cfg.reservaAtual||0)+investido;
-  let hist = Array.isArray(cfg.hist)? cfg.hist.slice(-4):[];
-  const labels = hist.map(h=>h.m).concat([nomeMes().slice(0,3)]);
-  const vals = hist.map(h=>h.v).concat([atual]);
+  let hist=Array.isArray(cfg.hist)?cfg.hist.slice(-4):[];
+  const labels=hist.map(h=>h.m).concat([nomeMesCurto()]);
+  const vals=hist.map(h=>h.v).concat([atual]);
   const max=Math.max(...vals,1);
-  $('relChart').innerHTML = vals.map((v,i)=>`<div class="bcol"><div class="bbar" style="height:${Math.max(v/max*100,3)}%"></div><div class="blbl">${labels[i]}</div></div>`).join('');
-  // categorias do mês
+  $('relChart').innerHTML=vals.map((v,i)=>`<div class="bcol"><div class="bbar" style="height:${Math.max(v/max*100,3)}%"></div><div class="blbl">${labels[i]}</div></div>`).join('');
   const cats={};
-  despesas.filter(d=>isMes(d.data)).forEach(d=>{cats[d.categoria||'Outros']=(cats[d.categoria||'Outros']||0)+(+d.valor||0)});
+  totais().desps.forEach(d=>{cats[d.categoria||'Outros']=(cats[d.categoria||'Outros']||0)+(+d.valor||0)});
   const arr=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
-  $('relCat').innerHTML = arr.length? arr.map(([c,v])=>`<div class="row"><div class="r-info"><div class="r-name">${c}</div></div><div class="r-val red">${fmt(v)}</div></div>`).join('')
+  $('relCat').innerHTML=arr.length? arr.map(([c,v])=>`<div class="row"><div class="r-info"><div class="r-name">${c}</div></div><div class="r-val red">${fmt(v)}</div></div>`).join('')
     : '<div class="empty">Sem despesas categorizadas neste mês.</div>';
 }
 
-/* ---------- NAV ---------- */
 const navItems=[
   {id:'dash',ic:'🏠',lb:'Hoje'},{id:'rec',ic:'⬇️',lb:'Receitas'},{id:'desp',ic:'⬆️',lb:'Despesas'},
-  {id:'div',ic:'💳',lb:'Dívida'},{id:'res',ic:'🛡️',lb:'Reserva'},{id:'inv',ic:'📈',lb:'Investir'},
-  {id:'plan',ic:'🎯',lb:'Plano'},{id:'rel',ic:'📊',lb:'Relat.'}
+  {id:'fix',ic:'🔁',lb:'Fixos'},{id:'div',ic:'💳',lb:'Dívida'},{id:'res',ic:'🛡️',lb:'Reserva'},
+  {id:'inv',ic:'📈',lb:'Investir'},{id:'plan',ic:'🎯',lb:'Plano'},{id:'rel',ic:'📊',lb:'Relat.'}
 ];
 let active='dash';
 function renderNav(){
   const fase=getFase();
-  const nav=$('nav');
-  nav.innerHTML=navItems.map(n=>{
-    const hideDiv = (n.id==='div' && fase>0);   // dívida some após quitar
-    const lockInv = (n.id==='inv' && fase<2);
-    if(hideDiv) return '';
-    return `<button class="nav-i ${active===n.id?'on':''} ${lockInv?'locked':''}" data-id="${n.id}">
-      <span class="ni-ic">${n.ic}</span><span class="ni-lb">${n.lb}</span></button>`;
+  $('nav').innerHTML=navItems.map(n=>{
+    if(n.id==='div'&&fase>0) return '';
+    const lock=(n.id==='inv'&&fase<2);
+    return `<button class="nav-i ${active===n.id?'on':''} ${lock?'locked':''}" data-id="${n.id}"><span class="ni-ic">${n.ic}</span><span class="ni-lb">${n.lb}</span></button>`;
   }).join('');
-  nav.querySelectorAll('.nav-i').forEach(b=>b.onclick=()=>go(b.dataset.id));
+  $('nav').querySelectorAll('.nav-i').forEach(b=>b.onclick=()=>go(b.dataset.id));
 }
 function go(id){
   active=id;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $('s-'+id).classList.add('active');
-  renderNav();
-  window.scrollTo(0,0);
+  renderNav(); window.scrollTo(0,0);
 }
 
-/* ---------- SAVE config ---------- */
-window.saveDivida = async ()=>{
-  const ini=+$('cfgDivIni').value||0, abat=+$('cfgDivAbat').value||0;
-  await setDoc(doc(db,'users',uid),{divIni:ini,divAbat:abat},{merge:true});
-  toast('Dívida atualizada');
-};
-window.saveReserva = async ()=>{
-  const custo=+$('cfgCusto').value||0, atual=+$('cfgResAtual').value||0;
-  await setDoc(doc(db,'users',uid),{custoVida:custo,reservaAtual:atual},{merge:true});
-  toast('Reserva atualizada');
-};
+window.saveDivida=async()=>{await setDoc(doc(db,'users',uid),{divIni:+$('cfgDivIni').value||0,divAbat:+$('cfgDivAbat').value||0},{merge:true});toast('Dívida atualizada');};
+window.saveReserva=async()=>{await setDoc(doc(db,'users',uid),{custoVida:+$('cfgCusto').value||0,reservaAtual:+$('cfgResAtual').value||0},{merge:true});toast('Reserva atualizada');};
 
-/* ---------- CRUD items ---------- */
-window.delItem = async (coll,id)=>{
-  if(!confirm('Excluir este item?')) return;
-  await deleteDoc(doc(db,'users',uid,coll,id));
-  toast('Excluído');
+window.togglePago=async(recId,estaPago)=>{
+  const existente=pagos.find(p=>p.recId===recId&&p.mes===mesAtual());
+  if(estaPago && existente){ await deleteDoc(doc(db,'users',uid,'pagos',existente.id)); }
+  else if(!estaPago){ await addDoc(collection(db,'users',uid,'pagos'),{recId,mes:mesAtual()}); toast('Marcado'); }
 };
+window.toggleAtivo=async(id,estaOff)=>{ await updateDoc(doc(db,'users',uid,'recorrentes',id),{ativo:estaOff}); };
+window.delRecorrente=async(id)=>{ if(confirm('Excluir este fixo? Os meses passados não mudam.')){ await deleteDoc(doc(db,'users',uid,'recorrentes',id)); toast('Excluído'); } };
+window.delItem=async(coll,id)=>{ if(confirm('Excluir este item?')){ await deleteDoc(doc(db,'users',uid,coll,id)); toast('Excluído'); } };
 
-/* ---------- MODAL (add receita/despesa/investimento/pagamento) ---------- */
 const hoje=()=>new Date().toISOString().slice(0,10);
-window.openModal = (type)=>{
+window.openModal=(type)=>{
   const cfgs={
-    rec:{title:'Nova receita',coll:'receitas',fields:[
-      {k:'nome',l:'Descrição',t:'text',ph:'ex: Aluno João'},
-      {k:'valor',l:'Valor (R$)',t:'number',ph:'600'},
-      {k:'categoria',l:'Categoria',t:'select',opts:['Aluno presencial','Consultoria online','Assessoria','Venda digital','Outros']},
-      {k:'data',l:'Data',t:'date',v:hoje()}
-    ]},
-    desp:{title:'Nova despesa',coll:'despesas',fields:[
-      {k:'nome',l:'Descrição',t:'text',ph:'ex: Aluguel'},
-      {k:'valor',l:'Valor (R$)',t:'number',ph:'1800'},
+    rec:{title:'Nova receita avulsa',coll:'receitas',fields:[
+      {k:'nome',l:'Descrição',t:'text',ph:'ex: Aula avulsa'},
+      {k:'valor',l:'Valor (R$)',t:'number',ph:'100'},
+      {k:'categoria',l:'Categoria',t:'select',opts:['Aula avulsa','Consultoria','Venda digital','Outros']},
+      {k:'data',l:'Data',t:'date',v:hoje()}]},
+    desp:{title:'Nova despesa avulsa',coll:'despesas',fields:[
+      {k:'nome',l:'Descrição',t:'text',ph:'ex: Mercado'},
+      {k:'valor',l:'Valor (R$)',t:'number',ph:'150'},
       {k:'categoria',l:'Categoria',t:'select',opts:['Moradia','Alimentação','Transporte','Saúde','Educação','Lazer','Outros']},
-      {k:'forma',l:'Forma de pagamento',t:'select',opts:['Pix','Débito','Crédito','Dinheiro']},
-      {k:'data',l:'Data',t:'date',v:hoje()}
-    ]},
+      {k:'forma',l:'Forma',t:'select',opts:['Pix','Débito','Crédito','Dinheiro']},
+      {k:'data',l:'Data',t:'date',v:hoje()}]},
     inv:{title:'Novo investimento',coll:'investimentos',fields:[
       {k:'tipo',l:'Tipo',t:'select',opts:['Tesouro Selic','Tesouro IPCA+','CDB','LCI/LCA','ETF','FII','Ações']},
       {k:'valor',l:'Valor (R$)',t:'number',ph:'1000'},
       {k:'rent',l:'Rentabilidade',t:'text',ph:'ex: 100% CDI'},
-      {k:'data',l:'Data',t:'date',v:hoje()}
-    ]},
+      {k:'data',l:'Data',t:'date',v:hoje()}]},
     pgto:{title:'Registrar pagamento da dívida',coll:'_pgto',fields:[
-      {k:'valor',l:'Valor pago (R$)',t:'number',ph:'500'}
-    ]}
+      {k:'valor',l:'Valor pago (R$)',t:'number',ph:'500'}]}
   };
   const c=cfgs[type];
-  const fieldsHTML=c.fields.map(f=>{
-    if(f.t==='select') return `<div class="field"><label>${f.l}</label><select id="mf_${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
-    return `<div class="field"><label>${f.l}</label><input id="mf_${f.k}" type="${f.t}" placeholder="${f.ph||''}" value="${f.v||''}"></div>`;
-  }).join('');
-  $('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)window.closeModal()">
-    <div class="modal"><h3>${c.title}</h3>${fieldsHTML}
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="window.closeModal()">Cancelar</button>
-      <button class="btn btn-orange" onclick="window.saveModal('${type}','${c.coll}')">Salvar</button>
-    </div></div></div>`;
+  const f=c.fields.map(f=> f.t==='select'
+    ? `<div class="field"><label>${f.l}</label><select id="mf_${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`
+    : `<div class="field"><label>${f.l}</label><input id="mf_${f.k}" type="${f.t}" placeholder="${f.ph||''}" value="${f.v||''}"></div>`
+  ).join('');
+  let extra = (type==='rec'||type==='desp')
+    ? `<p style="font-size:12px;color:var(--txt2);margin-top:4px">💡 Se for algo que se repete todo mês (mensalidade, conta fixa), cadastre em <b>Fixos</b>.</p>` : '';
+  $('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)window.closeModal()"><div class="modal"><h3>${c.title}</h3>${f}${extra}
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="window.closeModal()">Cancelar</button><button class="btn btn-orange" onclick="window.saveModal('${type}','${c.coll}')">Salvar</button></div></div></div>`;
 };
-window.closeModal = ()=>{ $('modalRoot').innerHTML=''; };
-window.saveModal = async (type,coll)=>{
+window.closeModal=()=>{$('modalRoot').innerHTML='';};
+window.saveModal=async(type,coll)=>{
   if(type==='pgto'){
     const v=+document.getElementById('mf_valor').value||0;
     if(v<=0){toast('Informe um valor');return;}
     await setDoc(doc(db,'users',uid),{divAbat:(cfg.divAbat||0)+v},{merge:true});
-    window.closeModal(); toast('Pagamento registrado'); return;
+    window.closeModal();toast('Pagamento registrado');return;
   }
-  const cfgs={rec:['nome','valor','categoria','data'],desp:['nome','valor','categoria','forma','data'],inv:['tipo','valor','rent','data']};
+  const map={rec:['nome','valor','categoria','data'],desp:['nome','valor','categoria','forma','data'],inv:['tipo','valor','rent','data']};
   const obj={};
-  cfgs[type].forEach(k=>{ const el=document.getElementById('mf_'+k); obj[k]= k==='valor'? (+el.value||0): el.value; });
-  if(!obj.valor || obj.valor<=0){toast('Informe um valor válido');return;}
+  map[type].forEach(k=>{const el=document.getElementById('mf_'+k);obj[k]=k==='valor'?(+el.value||0):el.value;});
+  if(!obj.valor||obj.valor<=0){toast('Informe um valor válido');return;}
   await addDoc(collection(db,'users',uid,coll),obj);
-  window.closeModal(); toast('Salvo');
+  window.closeModal();toast('Salvo');
 };
 
-/* expose for inline */
-window.renderPlan = renderPlan;
-window.go = go;
+window.openRecorrente=()=>{
+  const isRec=fixTab==='rec';
+  const cats=isRec?['Aluno presencial','Aluno online','Dupla','Consultoria','Assessoria','Outros']
+                  :['Moradia','Alimentação','Transporte','Saúde','Educação','Lazer','Assinaturas','Outros'];
+  $('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)window.closeModal()"><div class="modal">
+    <h3>${isRec?'Novo recebimento fixo':'Novo pagamento fixo'}</h3>
+    <div class="field"><label>${isRec?'Nome do aluno / descrição':'Descrição'}</label><input id="rf_nome" type="text" placeholder="${isRec?'ex: João Silva':'ex: Aluguel'}"></div>
+    <div class="field"><label>Valor mensal (R$)</label><input id="rf_valor" type="number" placeholder="600"></div>
+    <div class="field"><label>Categoria</label><select id="rf_cat">${cats.map(o=>`<option>${o}</option>`).join('')}</select></div>
+    <div class="field"><label>Dia do vencimento</label><select id="rf_dia">${Array.from({length:28},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div>
+    <div class="toggle-row"><span>É parcelado? (tem fim)</span><div class="sw" id="rf_parcsw" onclick="this.classList.toggle('on');document.getElementById('rf_parcbox').classList.toggle('hidden')"></div></div>
+    <div id="rf_parcbox" class="hidden">
+      <div class="field"><label>Quantas parcelas no total?</label><input id="rf_parctot" type="number" placeholder="ex: 12"></div>
+      <div class="field"><label>Esta é a parcela número...</label><input id="rf_parcatual" type="number" placeholder="ex: 1" value="1"></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="window.closeModal()">Cancelar</button><button class="btn btn-orange" onclick="window.saveRecorrente()">Salvar</button></div>
+  </div></div>`;
+};
+window.saveRecorrente=async()=>{
+  const parcelado=$('rf_parcsw').classList.contains('on');
+  const nome=$('rf_nome').value.trim();
+  const valor=+$('rf_valor').value||0;
+  if(!nome||valor<=0){toast('Preencha nome e valor');return;}
+  const obj={tipo:fixTab,nome,valor,categoria:$('rf_cat').value,diaVenc:+$('rf_dia').value,ativo:true,parcelado};
+  if(parcelado){
+    const tot=+$('rf_parctot').value||1, atual=+$('rf_parcatual').value||1;
+    const d=new Date(); d.setMonth(d.getMonth()-(atual-1));
+    obj.parcelasTotal=tot;
+    obj.inicioMes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  }
+  await addDoc(collection(db,'users',uid,'recorrentes'),obj);
+  window.closeModal();toast('Fixo cadastrado');
+};
+
+window.renderPlan=renderPlan;
+window.go=go;
 </script>
 </body>
 </html>
